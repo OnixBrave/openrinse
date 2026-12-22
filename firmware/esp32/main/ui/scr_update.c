@@ -35,7 +35,7 @@ static void render(const struct app_state *s)
 		lay_str(SL_BODY, S_FIRMWARE_RESTARTING);
 	else
 		lay_text(SL_BODY, str(S_UPDATE_WRITING), u->progress);
-	lay_progress(u->progress * LAY_PROGRESS_MAX / 100, true);
+	lay_progress(u->progress * LAY_PROGRESS_MAX / 100, false);
 }
 
 const struct screen scr_update = {
