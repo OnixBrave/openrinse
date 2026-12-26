@@ -204,6 +204,7 @@ enum str_id {
 	S_PH_RINSE,
 	S_PH_DRY,
 	S_PH_WAIT,
+	S_PH_UV,
 	S_PH_UNKNOWN,
 	S_RUN_WATER,
 	S_PAUSED,

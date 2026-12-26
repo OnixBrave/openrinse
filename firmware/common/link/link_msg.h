@@ -58,6 +58,7 @@ enum link_result {
 	LINK_RES_DOOR_OPEN	= 6,
 	LINK_RES_RECIPE_INVALID	= 7,
 	LINK_RES_HW_ERROR	= 8,
+	LINK_RES_NO_UV		= 9,	// START: UV phase in the recipe, UV module not detected
 };
 
 enum link_state {
@@ -85,6 +86,7 @@ enum link_phase_type {
 	LINK_PH_DRY		= 5,
 	LINK_PH_WAIT		= 6,	// all off
 	LINK_PH_DOOR_DRY	= 7,
+	LINK_PH_UV		= 8,	// UV lamp, nothing else
 	LINK_PH_COUNT
 };
 
@@ -111,6 +113,8 @@ enum link_recipe_id {
 	LINK_RCP_FRUIT		= 8,
 	LINK_RCP_FLUSH		= 9,
 	LINK_RCP_TANK		= 10,	// fills the tank as before a cycle, nothing else
+	LINK_RCP_UV_20		= 11,	// UV-C without water
+	LINK_RCP_UV_60		= 12,
 	LINK_RCP_COUNT,
 	LINK_RCP_UPLOADED	= 0xff,
 };
@@ -130,6 +134,7 @@ enum link_output {
 	LINK_OUT_DOSE_DETERGENT,
 	LINK_OUT_DOSE_RINSE,
 	LINK_OUT_DOOR_RELEASE,
+	LINK_OUT_UV_LAMP,
 	LINK_OUT_COUNT
 };
 

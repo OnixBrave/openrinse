@@ -115,7 +115,7 @@ static const struct setting_def defs[SET_COUNT] = {
 	[SET_HIDDEN_CYCLES] = {
 		.name = "hidden_cycles", .nvs_key = "hidden_cyc", .type = SETTING_MASK,
 		.access = SETTING_DEVICE | SETTING_REMOTE, .log_id = EVLOG_SET_HIDDEN_CYCLES,
-		.def = 0, .max = HIDDEN_MAX,
+		.def = 1u << CYC_UV_20 | 1u << CYC_UV_60, .max = HIDDEN_MAX,
 		.label = S_SET_HIDDEN_CYCLES, .hint = S_NONE,
 		.group = S_GRP_MACHINE,
 	},

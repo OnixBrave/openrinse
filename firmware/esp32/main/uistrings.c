@@ -196,6 +196,7 @@ static const char *const table[S_COUNT] = {
 	[S_PH_RINSE]				= "Rinsing",
 	[S_PH_DRY]				= "Drying",
 	[S_PH_WAIT]				= "Waiting",
+	[S_PH_UV]				= "UV-C",
 	[S_PH_UNKNOWN]				= "?",
 	[S_RUN_WATER]				= "%d \xc2\xb0" "C",
 	[S_PAUSED]				= "Paused",

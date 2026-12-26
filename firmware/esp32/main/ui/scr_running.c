@@ -17,6 +17,7 @@ static enum str_id phase_name(uint8_t type)
 		[LINK_PH_DRY]		= S_PH_DRY,
 		[LINK_PH_WAIT]		= S_PH_WAIT,
 		[LINK_PH_DOOR_DRY]	= S_PH_DRY,
+		[LINK_PH_UV]		= S_PH_UV,
 	};
 
 	return type < LINK_PH_COUNT ? names[type] : S_PH_UNKNOWN;

@@ -46,7 +46,7 @@ static struct {
 	uint32_t heat_off_ms;
 	bool heat_done;
 	bool valve_done;
-	bool ran;		// a phase was entered since START
+	bool ran;		// a phase other than UV was entered since START
 	bool dosed;		// a dosing pump was requested since START
 
 	uint32_t door_release_left;
@@ -90,7 +90,7 @@ static bool rinse_manual(const struct phase *p)
 static void enter_phase(uint8_t i)
 {
 	c.state = LINK_ST_RUNNING;
-	c.ran = true;
+	c.ran |= c.ph[i].type != LINK_PH_UV;
 	c.phase = i;
 	c.phase_seq++;
 	c.phase_ms = 0;
@@ -240,6 +240,10 @@ static void phase_outputs(const struct phase *p, struct cycle_req *r, uint32_t d
 		if (c.phase_ms < DOOR_DRY_PULSE_MS)
 			m = OUT(DOOR_RELEASE);
 		break;
+	case LINK_PH_UV:
+		m = OUT(UV_LAMP);
+		r->ctx |= CTX_UV;
+		break;
 	default:
 		break;
 	}
@@ -329,7 +333,8 @@ static void manual_requests(struct cycle_req *r, uint32_t dt)
 {
 	if (countdown(&c.door_release_left, dt))
 		r->outputs |= OUT(DOOR_RELEASE);
-	if (c.state != LINK_ST_IDLE)
+	// The door release ends an output test: the UV lamp must be off before the door opens
+	if (c.state != LINK_ST_IDLE || c.door_release_left)
 		c.service_left = 0;
 	if (countdown(&c.service_left, dt)) {
 		r->outputs |= BIT(c.service_out);
@@ -412,6 +417,8 @@ uint8_t cycle_start(const struct link_start *s)
 	}
 	if (!recipe_valid(ph, n))
 		return LINK_RES_RECIPE_INVALID;
+	if (recipe_needs_uv(ph, n) && !sense.uv_detect_low)
+		return LINK_RES_NO_UV;
 	if (sense.door_open)
 		return LINK_RES_DOOR_OPEN;
 	if (sense.ntc != NTC_OK || sense.aux_fault)

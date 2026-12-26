@@ -25,7 +25,7 @@ enum setting_id {
 	SET_STANDBY_S,			// display standby after s without input, 0 = never; default 60
 	SET_KEY_SOUND,			// click on key press; default on
 	SET_VOLUME,			// enum volume: key click and melodies; default VOLUME_NORMAL
-	SET_HIDDEN_CYCLES,		// bit per enum cycle_id, hidden in the cycle list; not all; default 0
+	SET_HIDDEN_CYCLES,		// bit per enum cycle_id, hidden in the cycle list; not all; default UV-C
 	SET_FILL_MELODY,		// melodies: RTTTL, MELODY_OFF, or empty (default): built-in
 	SET_START_MELODY,
 	SET_FINISH_MELODY,
