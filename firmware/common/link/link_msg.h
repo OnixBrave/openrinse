@@ -123,6 +123,7 @@ enum link_recipe_id {
 #define LINK_START_PRIME	0x02	// new cassette: doses of LINK_PHF_PRIME phases
 #define LINK_START_PURGE	0x04	// last cassette cycle: doses of LINK_PHF_PURGE phases
 #define LINK_START_RINSE_MANUAL	0x08	// rinse-aid pump off; pause at the start of each bath with a rinse-aid dose
+#define LINK_START_UV		0x10	// UV lamp in the last 60 min before the door release; needs LINK_CAP_UV
 
 // Output bits, identical to enum hw_output
 enum link_output {
@@ -155,7 +156,8 @@ enum link_output {
 #define LINK_FL_DOSED		0x40	// a dosing pump ran since the last START
 #define LINK_FL_START_DELAY	0x80	// PREFILL: outputs held off for the first 3 s after START
 
-// INFO caps: optional features of later power board firmware; none in protocol 3
+// INFO caps: optional features of later power board firmware
+#define LINK_CAP_UV		0x0001	// LINK_START_UV accepted; does not mean that the UV module is present
 
 #define LINK_TEMP_INVALID	INT16_MIN
 #define LINK_PHASE_NONE		0xff

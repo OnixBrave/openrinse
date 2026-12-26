@@ -859,13 +859,16 @@ TEST(uv_supervisor)
 	CHECK_EQ(sim.requested, OUT(UV_LAMP));
 	CHECK_EQ(log_count(LINK_FAULT_OUTPUTS), 1);
 
-	// never with another output
+	// with the loads of a wash, never with the door release
 	rq.outputs = OUT(UV_LAMP) | OUT(WASH_PUMP);
 	supervise(&rq, 100);
-	CHECK_EQ(sim.requested, OUT(WASH_PUMP));
+	CHECK_EQ(sim.requested, OUT(UV_LAMP) | OUT(WASH_PUMP));
+	CHECK_EQ(log_count(LINK_FAULT_OUTPUTS), 1);
+	rq.outputs = OUT(UV_LAMP) | OUT(DOOR_RELEASE);
+	supervise(&rq, 100);
+	CHECK_EQ(sim.requested, OUT(DOOR_RELEASE));
 	CHECK_EQ(log_count(LINK_FAULT_OUTPUTS), 2);
 	rq.ctx = CTX_SERVICE;
-	rq.outputs = OUT(UV_LAMP) | OUT(DOOR_RELEASE);
 	supervise(&rq, 100);
 	CHECK_EQ(sim.requested, OUT(DOOR_RELEASE));
 
@@ -894,6 +897,25 @@ TEST(uv_overrun)
 	CHECK_EQ(log_count(LINK_FAULT_OUTPUTS), 0);
 	run_ms(600000);
 	CHECK_EQ(sim.requested, 0);
+}
+
+// The same limit in a wash with LINK_START_UV: only the lamp goes off
+TEST(uv_wash_overrun)
+{
+	power_on();
+	sim.uv_detect_low = true;
+	run_ms(100);
+	CHECK_EQ(start_recipe(LINK_RCP_GLASS, LINK_FILL_NV, LINK_START_UV), LINK_RES_OK);
+	CHECK(run_until_phase(5, 1000, 700000));
+	CHECK(sim.requested & OUT(UV_LAMP));
+	core_inject.phase_clock_stall = true;
+	core_inject.ignore_phase_end = true;
+	run_ms(249000);
+	CHECK(sim.requested & OUT(UV_LAMP));
+	run_ms(1500);
+	CHECK_EQ(status_now().phase, 5);
+	CHECK_EQ(sim.requested & (OUT(UV_LAMP) | OUT(WASH_PUMP)), OUT(WASH_PUMP));
+	CHECK_EQ(status_now().fault, LINK_FAULT_PHASE_TIME);
 }
 
 // Output test: at most 5 s, ended by a door release or the door

@@ -367,6 +367,7 @@ void core_info(struct link_info *info)
 	info->reset_cause = (uint8_t)core.reset_cause;
 	info->boot_count = evlog_boot();
 	info->uptime_ms = sense.now;
+	info->caps = LINK_CAP_UV;
 	info->mcu_id = hw_mcu_id();
 	info->flash_kb = hw_flash_kb();
 	info->image_crc = hw_image_crc();
